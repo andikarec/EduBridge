@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/studentHomeFragment"
+        android:icon="@android:drawable/ic_menu_today"
+        android:title="Beranda" />
+    <item
+        android:id="@+id/materialListFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Materi" />
+    <item
+        android:id="@+id/assignmentListFragment"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="Tugas" />
+    <item
+        android:id="@+id/quizListFragment"
+        android:icon="@android:drawable/ic_menu_help"
+        android:title="Kuis" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Profil" />
+</menu>

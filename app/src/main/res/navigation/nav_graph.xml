@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.edubridge.easpemob.ui.auth.SplashFragment"
+        android:label="SplashFragment"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splashFragment_to_welcomeFragment"
+            app:destination="@id/welcomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splashFragment_to_studentHomeFragment"
+            app:destination="@id/studentHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splashFragment_to_instructorHomeFragment"
+            app:destination="@id/instructorHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/welcomeFragment"
+        android:name="com.edubridge.easpemob.ui.auth.WelcomeFragment"
+        android:label="WelcomeFragment"
+        tools:layout="@layout/fragment_welcome">
+        <action
+            android:id="@+id/action_welcomeFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_welcomeFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.edubridge.easpemob.ui.auth.LoginFragment"
+        android:label="LoginFragment"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_studentHomeFragment"
+            app:destination="@id/studentHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_instructorHomeFragment"
+            app:destination="@id/instructorHomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.edubridge.easpemob.ui.auth.RegisterFragment"
+        android:label="RegisterFragment"
+        tools:layout="@layout/fragment_register" />
+
+    <!-- Student Flow -->
+    <fragment
+        android:id="@+id/studentHomeFragment"
+        android:name="com.edubridge.easpemob.ui.student.home.HomeFragment"
+        android:label="Beranda"
+        tools:layout="@layout/fragment_student_home">
+        <action
+            android:id="@+id/action_studentHomeFragment_to_materialDetailFragment"
+            app:destination="@id/materialDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/materialListFragment"
+        android:name="com.edubridge.easpemob.ui.student.material.MaterialListFragment"
+        android:label="Materi"
+        tools:layout="@layout/fragment_material_list">
+        <action
+            android:id="@+id/action_materialListFragment_to_materialDetailFragment"
+            app:destination="@id/materialDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/materialDetailFragment"
+        android:name="com.edubridge.easpemob.ui.student.material.MaterialDetailFragment"
+        android:label="Detail Materi"
+        tools:layout="@layout/fragment_material_detail">
+        <action
+            android:id="@+id/action_materialDetailFragment_to_materialStudyFragment"
+            app:destination="@id/materialStudyFragment" />
+        <action
+            android:id="@+id/action_materialDetailFragment_to_chatFragment"
+            app:destination="@id/chatFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/materialStudyFragment"
+        android:name="com.edubridge.easpemob.ui.student.material.MaterialStudyFragment"
+        android:label="Belajar Materi"
+        tools:layout="@layout/fragment_material_study">
+        <action
+            android:id="@+id/action_materialStudyFragment_to_chatFragment"
+            app:destination="@id/chatFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.edubridge.easpemob.ui.student.chat.ChatFragment"
+        android:label="Konsultasi"
+        tools:layout="@layout/fragment_chat" />
+
+    <fragment
+        android:id="@+id/assignmentListFragment"
+        android:name="com.edubridge.easpemob.ui.student.assignment.AssignmentListFragment"
+        android:label="Tugas"
+        tools:layout="@layout/fragment_assignment_list">
+        <action
+            android:id="@+id/action_assignmentListFragment_to_assignmentSubmitFragment"
+            app:destination="@id/assignmentSubmitFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/assignmentSubmitFragment"
+        android:name="com.edubridge.easpemob.ui.student.assignment.AssignmentSubmitFragment"
+        android:label="Kumpulkan Tugas"
+        tools:layout="@layout/fragment_assignment_submit" />
+
+    <fragment
+        android:id="@+id/quizListFragment"
+        android:name="com.edubridge.easpemob.ui.student.quiz.QuizListFragment"
+        android:label="Kuis"
+        tools:layout="@layout/fragment_quiz_list">
+        <action
+            android:id="@+id/action_quizListFragment_to_quizPlayFragment"
+            app:destination="@id/quizPlayFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizPlayFragment"
+        android:name="com.edubridge.easpemob.ui.student.quiz.QuizPlayFragment"
+        android:label="Pengerjaan Kuis"
+        tools:layout="@layout/fragment_quiz_play">
+        <action
+            android:id="@+id/action_quizPlayFragment_to_quizResultFragment"
+            app:destination="@id/quizResultFragment"
+            app:popUpTo="@id/quizListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizResultFragment"
+        android:name="com.edubridge.easpemob.ui.student.quiz.QuizResultFragment"
+        android:label="Hasil Kuis"
+        tools:layout="@layout/fragment_quiz_result" />
+
+    <fragment
+        android:id="@+id/progressFragment"
+        android:name="com.edubridge.easpemob.ui.student.progress.ProgressFragment"
+        android:label="Progres"
+        tools:layout="@layout/fragment_progress" />
+
+    <!-- Instructor Flow -->
+    <fragment
+        android:id="@+id/instructorHomeFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.home.InstructorHomeFragment"
+        android:label="Beranda"
+        tools:layout="@layout/fragment_instructor_home" />
+
+    <fragment
+        android:id="@+id/instructorMaterialFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.material.InstructorMaterialFragment"
+        android:label="Kelola Materi"
+        tools:layout="@layout/fragment_instructor_material">
+        <action
+            android:id="@+id/action_instructorMaterialFragment_to_instructorAddMaterialFragment"
+            app:destination="@id/instructorAddMaterialFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/instructorAddMaterialFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.material.InstructorAddMaterialFragment"
+        android:label="Tambah Materi"
+        tools:layout="@layout/instructor_add_material" />
+
+    <fragment
+        android:id="@+id/instructorAssignmentFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.assignment.InstructorAssignmentFragment"
+        android:label="Kelola Tugas"
+        tools:layout="@layout/fragment_instructor_assignment">
+        <action
+            android:id="@+id/action_instructorAssignmentFragment_to_instructorAddAssignmentFragment"
+            app:destination="@id/instructorAddAssignmentFragment" />
+        <action
+            android:id="@+id/action_instructorAssignmentFragment_to_instructorSubmissionListFragment"
+            app:destination="@id/instructorSubmissionListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/instructorAddAssignmentFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.assignment.InstructorAddAssignmentFragment"
+        android:label="Tambah Tugas"
+        tools:layout="@layout/fragment_instructor_add_assignment" />
+
+    <fragment
+        android:id="@+id/instructorSubmissionListFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.assignment.InstructorSubmissionListFragment"
+        android:label="Daftar Pengumpulan"
+        tools:layout="@layout/fragment_instructor_submission_list" />
+
+    <fragment
+        android:id="@+id/instructorQuizFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.quiz.InstructorQuizFragment"
+        android:label="Kelola Kuis"
+        tools:layout="@layout/fragment_instructor_quiz">
+        <action
+            android:id="@+id/action_instructorQuizFragment_to_instructorAddQuizFragment"
+            app:destination="@id/instructorAddQuizFragment" />
+        <action
+            android:id="@+id/action_instructorQuizFragment_to_instructorAddQuestionFragment"
+            app:destination="@id/instructorAddQuestionFragment" />
+        <action
+            android:id="@+id/action_instructorQuizFragment_to_instructorQuizResultsFragment"
+            app:destination="@id/instructorQuizResultsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/instructorAddQuizFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.quiz.InstructorAddQuizFragment"
+        android:label="Tambah Kuis"
+        tools:layout="@layout/fragment_instructor_add_quiz" />
+
+    <fragment
+        android:id="@+id/instructorAddQuestionFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.quiz.InstructorAddQuestionFragment"
+        android:label="Tambah Soal"
+        tools:layout="@layout/fragment_instructor_add_question" />
+
+    <fragment
+        android:id="@+id/instructorQuizResultsFragment"
+        android:name="com.edubridge.easpemob.ui.instructor.quiz.InstructorQuizResultsFragment"
+        android:label="Hasil Kuis"
+        tools:layout="@layout/fragment_instructor_quiz_results" />
+
+    <!-- Shared -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.edubridge.easpemob.ui.profile.ProfileFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_welcomeFragment"
+            app:destination="@id/welcomeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_profileFragment_to_editProfileFragment"
+            app:destination="@id/editProfileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.edubridge.easpemob.ui.profile.EditProfileFragment"
+        android:label="Edit Profil"
+        tools:layout="@layout/fragment_edit_profile" />
+
+</navigation>

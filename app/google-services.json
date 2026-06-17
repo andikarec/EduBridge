@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "332164338622",
+    "project_id": "eas-pemob",
+    "storage_bucket": "eas-pemob.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:332164338622:android:53f69b0a967456294edfef",
+        "android_client_info": {
+          "package_name": "com.edubridge.easpemob"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABF1u__YWjz4c3F7B6jg7s6SNPI3ctekA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
